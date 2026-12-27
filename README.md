@@ -1,1 +1,0 @@
-# sabzigoti.github.io
