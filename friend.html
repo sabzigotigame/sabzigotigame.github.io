@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Sabzi Goti with a friend</title>
+<meta name="description" content="A friend wants to play Sabzi Goti with you, the village board game with vegetables.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Play Sabzi Goti with me">
+<meta property="og:description" content="The village game of goti, played with vegetables. For Android phones.">
+<meta property="og:image" content="https://sabzigotigame.github.io/img/icon.webp">
+<link rel="icon" href="img/icon.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="invite">
+<main>
+<p class="pair"><img src="img/potato.webp" alt=""><img src="img/onion.webp" alt=""></p>
+<h1>A friend wants to play with you <span lang="hi">एक दोस्त आपके साथ खेलना चाहते हैं</span></h1>
+<p class="code" id="code" hidden></p>
+<p><a class="open" id="open" href="https://play.google.com/store/apps/details?id=com.sabzigoti.game">Open Sabzi Goti <span lang="hi">सब्ज़ी गोटी खोलें</span></a></p>
+<p id="phone">If the game is not on your phone yet, Google Play opens. Install it there and open it: your friend is waiting inside. <span lang="hi">अगर गेम आपके फ़ोन में नहीं है, तो Google Play खुलेगा। वहाँ से इंस्टॉल करके खोलें, आपका दोस्त अंदर मिलेगा।</span></p>
+<p id="other" hidden>The game is for Android phones. Open this link on yours. <span lang="hi">यह गेम Android फ़ोन के लिए है। यह लिंक वहाँ खोलें।</span></p>
+<p id="missing" hidden>This link has no friend code in it. Ask your friend to send it once more. <span lang="hi">इस लिंक में दोस्त का कोड नहीं है। अपने दोस्त से इसे फिर से भेजने को कहें।</span></p>
+<p id="nothing" hidden>Nothing happens? <a id="store" href="https://play.google.com/store/apps/details?id=com.sabzigoti.game">Go to Google Play</a> <span lang="hi">कुछ नहीं हुआ? ऊपर Google Play पर जाएँ।</span></p>
+</main>
+<footer><div class="wrap"><a href="index.html">Sabzi Goti</a><a href="privacy.html">Privacy policy</a><a href="support.html">Help and contact</a></div></footer>
+<script>
+// The address ends with the friend's code and its key, such as ?KM7-4QX-8F3D. The button opens the game with it, or Google
+// Play, which keeps it until the game is installed (Assets/Scripts/Online/StoreReferrer.cs).
+const app = 'com.sabzigoti.game';
+const link = /^\?([DFGHJKMNPQRTVWXY2346789]{3}-[DFGHJKMNPQRTVWXY2346789]{3})(-[DFGHJKMNPQRTVWXY2346789]{4})?(?![A-Za-z0-9-])/.exec(location.search);
+const show = (id, there = true) => { document.getElementById(id).hidden = !there; };
+if (!link) { show('phone', false); show('missing'); }
+else {
+  const all = link[1] + (link[2] || '');
+  const store = 'https://play.google.com/store/apps/details?id=' + app + '&referrer=' + encodeURIComponent('utm_source=friend&utm_content=' + all);
+  const android = /Android/i.test(navigator.userAgent);
+  document.getElementById('code').textContent = link[1];
+  document.getElementById('store').href = store;
+  document.getElementById('open').href = !android ? store
+    : 'intent://friend?' + all + '#Intent;scheme=sabzigoti;package=' + app + ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  show('code');
+  show(android ? 'nothing' : 'other');
+  show('phone', android);
+}
+</script>
+</body>
+</html>
